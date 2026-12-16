@@ -1,0 +1,17 @@
+{
+  "name": "print-on-demand-without-the-panic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A calm, local-first beginner manual and printable toolkit for print-on-demand sellers on Etsy, Amazon Merch on Demand, and Redbubble.",
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,533 @@
+:root {
+  --p-ink: #241f1b;
+  --p-muted: #62584f;
+  --p-line: #d9cdbb;
+  --p-soft: #f6efe2;
+  --p-paper: #ffffff;
+  --p-accent: #a94e28;
+  --p-teal: #2c655f;
+  --p-teal-soft: #e6f0ed;
+  --p-amber: #fbf0d9;
+  --p-red: #f7e3de;
+  --p-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --p-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --p-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #efe9df;
+  color: var(--p-ink);
+  font-family: var(--p-sans);
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+
+.print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  max-width: 8.5in;
+  margin: 0 auto;
+  padding: 0.8rem 0.6in;
+  font-size: 0.85rem;
+  color: var(--p-muted);
+}
+
+.print-toolbar .toolbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.print-toolbar a {
+  color: var(--p-teal);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.print-toolbar button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--p-accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+}
+
+.print-toolbar button:hover {
+  background: #8a3d1d;
+}
+
+.print-toolbar button:focus-visible {
+  outline: 3px solid var(--p-teal);
+  outline-offset: 2px;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 8.5in;
+  margin: 0 auto 1.25rem;
+  padding: 0.55in 0.6in 0.6in;
+  background: var(--p-paper);
+  box-shadow: 0 10px 30px rgba(60, 45, 30, 0.12);
+}
+
+.sheet + .sheet {
+  margin-top: 0.5rem;
+}
+
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  border-bottom: 2.5px solid var(--p-ink);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.8rem;
+}
+
+.sheet-kicker {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--p-serif);
+  font-size: 1.7rem;
+  line-height: 1.12;
+}
+
+.sheet-sub {
+  margin: 0.2rem 0 0;
+  color: var(--p-muted);
+  font-size: 0.9rem;
+}
+
+.sheet-mark {
+  font-family: var(--p-serif);
+  font-size: 0.82rem;
+  color: var(--p-muted);
+  text-align: right;
+}
+
+h2 {
+  margin: 1.1rem 0 0.4rem;
+  font-family: var(--p-serif);
+  font-size: 1.12rem;
+  line-height: 1.2;
+}
+
+h2:first-of-type {
+  margin-top: 0.7rem;
+}
+
+h3 {
+  margin: 0.8rem 0 0.25rem;
+  font-size: 0.95rem;
+}
+
+p {
+  margin: 0 0 0.5rem;
+}
+
+ol,
+ul {
+  margin: 0.2rem 0 0.6rem;
+  padding-left: 1.2rem;
+}
+
+li {
+  margin-bottom: 0.2rem;
+}
+
+.howto {
+  font-size: 0.86rem;
+  color: var(--p-muted);
+  margin: 0 0 0.7rem;
+}
+
+.example-box {
+  background: var(--p-teal-soft);
+  border-left: 4px solid var(--p-teal);
+  border-radius: 0 6px 6px 0;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.84rem;
+  margin: 0.5rem 0 0.8rem;
+  break-inside: avoid;
+}
+
+.example-box p:last-child {
+  margin-bottom: 0;
+}
+
+.example-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p-teal);
+  margin-bottom: 0.12rem;
+}
+
+.tip {
+  font-size: 0.8rem;
+  color: var(--p-muted);
+  margin: 0.35rem 0 0.5rem;
+}
+
+/* Writing fields */
+
+.fill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0.45rem 0 0.65rem;
+  font-size: 0.82rem;
+}
+
+.fill-row .fill {
+  flex: 1 1 1.6in;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  min-height: 1.35rem;
+  border-bottom: 1px solid var(--p-ink);
+  padding-bottom: 0.12rem;
+  font-weight: 600;
+  color: var(--p-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fill-row .fill.short {
+  flex: 0 1 1.1in;
+}
+
+/* Tables that double as forms */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 0.4rem 0 0.5rem;
+}
+
+th,
+td {
+  border: 1px solid var(--p-line);
+  padding: 0.35rem 0.45rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+thead th {
+  background: var(--p-soft);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4a3f36;
+}
+
+table.write tbody td {
+  height: 0.42in;
+}
+
+table.write.tall tbody td {
+  height: 0.62in;
+}
+
+table.write.narrow tbody td {
+  height: 0.34in;
+}
+
+table.scoreboard td.score-cell {
+  text-align: center;
+  width: 0.55in;
+}
+
+table.scoreboard td:first-child {
+  width: 1.55in;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+table.scoreboard td:first-child span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--p-muted);
+}
+
+table.log {
+  font-size: 0.74rem;
+}
+
+table.log th,
+table.log td {
+  padding: 0.3rem 0.35rem;
+}
+
+table.log tbody td {
+  height: 0.52in;
+}
+
+table.log td.phrase-cell {
+  font-family: var(--p-mono);
+  font-size: 0.72rem;
+}
+
+/* Two-column layout for side-by-side cards */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+}
+
+.two-col h3 {
+  margin-top: 0.55rem;
+  border-bottom: 1.5px solid var(--p-line);
+  padding-bottom: 0.15rem;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem 0.8rem;
+}
+
+.card {
+  border: 1px solid var(--p-line);
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  break-inside: avoid;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.checklist {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.2rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  break-inside: avoid;
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  width: 0.72rem;
+  height: 0.72rem;
+  border: 1.4px solid var(--p-ink);
+  border-radius: 2px;
+  background: #fff;
+}
+
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  break-inside: avoid;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.02rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--p-accent);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.steps strong {
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 1.4rem;
+  text-align: center;
+  padding: 0.02rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.badge.green {
+  background: var(--p-teal-soft);
+  color: #1f4b46;
+  border-color: #b9d4cd;
+}
+
+.badge.amber {
+  background: var(--p-amber);
+  color: #6d4a10;
+  border-color: #ecd39d;
+}
+
+.badge.red {
+  background: var(--p-red);
+  color: #7c2a1c;
+  border-color: #e6bdb4;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.78rem;
+  margin: 0.3rem 0 0.6rem;
+  color: #3d352e;
+}
+
+.legend .badge {
+  margin-right: 0.25rem;
+}
+
+.sheet-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--p-line);
+  font-size: 0.7rem;
+  color: var(--p-muted);
+}
+
+.signature-row {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+}
+
+.signature-row .fill {
+  flex: 1;
+  border-bottom: 1px solid var(--p-ink);
+  min-height: 1.5rem;
+  font-size: 0.7rem;
+  color: var(--p-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 0.1rem;
+}
+
+.page-break {
+  break-before: page;
+}
+
+@media (max-width: 640px) {
+  .sheet {
+    padding: 1.1rem 1rem 1.3rem;
+  }
+
+  .two-col,
+  .three-col {
+    grid-template-columns: 1fr;
+  }
+
+  .print-toolbar {
+    padding: 0.8rem 1rem;
+  }
+}
+
+@page {
+  size: letter;
+  margin: 0.45in;
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 10pt;
+  }
+
+  .print-toolbar {
+    display: none !important;
+  }
+
+  .sheet {
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .sheet + .sheet {
+    break-before: page;
+    margin-top: 0;
+  }
+
+  .page-break {
+    break-before: page;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .example-box,
+  .card,
+  .steps li,
+  .checklist li,
+  tr {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
